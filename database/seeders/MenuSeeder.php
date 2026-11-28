@@ -97,7 +97,7 @@ class MenuSeeder extends Seeder
 
     /**
      * アイテム: 指すルートの名前 => [パス, 表示名(ja), 表示名(en), アイコン名](アイテムのメニュー ID は <グループ ID>-<ルートの名前の . を - に換えたもの>。
-     * アイコン名は lucide の名前 = docs の 設計/画面の意匠/サイドバーとアイコン.md 5.1。画面の許可表 resources/js/components/MenuIcon.tsx に載せる)
+     * アイコン名は lucide の名前 = docs の 設計/画面の意匠/README.md の採った方針 5。画面の許可表 resources/js/components/MenuIcon.tsx に載せる)
      */
     private const ITEMS = [
         'workflow.home' => ['/workflow', 'ホーム', 'Home', 'house'],

@@ -1,6 +1,6 @@
 import type { MenuFolderNode, MenuItemNode } from '@/types';
 
-/** フォルダの子孫に現在地のアイテムがあるか(フォルダの初めの開き具合。docs の 設計/画面の意匠/サイドバーとアイコン.md 4 節) */
+/** フォルダの子孫に現在地のアイテムがあるか(フォルダの初めの開き具合。現在地 = docs の 設計/メニュー/表示.md 3.3.2) */
 export function folderContainsCurrent(
     folder: MenuFolderNode,
     isCurrentItem: (item: MenuItemNode) => boolean,

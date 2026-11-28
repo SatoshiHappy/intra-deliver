@@ -204,7 +204,7 @@ final class MenuDisplayQueryTest extends TransactionalTestCase
     }
 
     /**
-     * icon は icon_32 の値をそのまま返し、無ければ null(docs の 設計/画面の意匠/サイドバーとアイコン.md 5.3)。icon_16・icon_48 は返さない。
+     * icon は icon_32 の値をそのまま返し、無ければ null(docs の 設計/メニュー/表示.md 3.1)。icon_16・icon_48 は返さない。
      */
     public function test_returns_only_the_display_shape_without_unused_columns_or_the_method(): void
     {

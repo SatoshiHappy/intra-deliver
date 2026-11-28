@@ -26,7 +26,7 @@ type Props = {
 /** 組織を押したときに取り直す props(木 tree は取り直さない = docs の 設計/共通マスタ/検索と組織図.md 1.1) */
 const SELECTION_PROPS = ['selectedDepartment', 'members', 'highlightedUserId'];
 
-/** 選んだ組織と強調するユーザーの見た目(サイドバーの現在地と同じ = docs の 設計/画面の意匠/サイドバーとアイコン.md 4 節) */
+/** 選んだ組織と強調するユーザーの見た目(サイドバーの現在地と同じ = docs の 設計/画面の意匠/トークンとダーク.md の「現在地の見た目」) */
 const selectedClass = 'bg-secondary font-bold text-secondary-foreground';
 
 /**

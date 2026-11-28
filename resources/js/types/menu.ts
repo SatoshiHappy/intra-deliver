@@ -3,7 +3,7 @@ import type { RouteStepState, StatusTone } from './status';
 /**
  * メニューの表示判定の結果(サーバーの App\Queries\Menu\VisibleMenuTree が返す形。docs の 設計/メニュー/表示.md 3.1)。
  * 表示名が無いとき name は null で、画面はメニュー ID(code)を出す。icon は menus.icon_32 の値(lucide のアイコン名)か null で、
- * 画面は許可表(components/MenuIcon.tsx)から引く(docs の 設計/画面の意匠/サイドバーとアイコン.md 5 節)。
+ * 画面は許可表(components/MenuIcon.tsx)から引く(docs の 設計/画面の意匠/README.md の採った方針 5)。
  */
 export type MenuItemNode = {
     code: string;

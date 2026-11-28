@@ -13,9 +13,9 @@ use Illuminate\Support\Arr;
  *
  * 返す形: グループ = {code, name, icon, description, entry, children}、フォルダ = {code, type: 'folder', name, icon, children}、
  * アイテム = {code, type: 'item', name, icon, href, isExternal}。表示名が無ければ name は null。icon は icon_32 の値か null
- * (lucide のアイコン名。docs の 設計/画面の意匠/サイドバーとアイコン.md 5 節)。使わない列と method は返さない。
+ * (lucide のアイコン名。docs の 設計/画面の意匠/README.md の採った方針 5)。使わない列と method は返さない。
  * グループの icon・description はルートの icon_32・notes、entry は先頭の画面(木を並びの順にたどった最初の表示するアイテムの href と
- * isExternal。フォルダは中を先にたどる = 表示.md 3.3.1)。表示するグループはアイテムを 1 つ以上持つので entry は null にならない。
+ * isExternal。フォルダは中を先にたどる = メニュー/表示.md 3.3.1)。表示するグループはアイテムを 1 つ以上持つので entry は null にならない。
  *
  * href(docs の 設計/メニュー/表示.md 3.1 の「`href` と引数」。表示するアイテムのすべてに同じ規則): 引数が無ければ url のまま。あれば url の # から後
  * (フラグメント)を先に分け、前の部分が ? を含めば &、含まなければ ? の後に、引数を名前の順に並べたクエリ文字列(Arr::query = RFC 3986 の形)を付け、

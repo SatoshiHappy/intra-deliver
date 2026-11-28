@@ -17,7 +17,7 @@ const HEADING_CLASS = cn(
 
 /**
  * サイドバーの先頭の今のアプリの見出し(リンクにしない)。畳んだ帯では名前を読み上げ用に隠し、ツールチップで名前を出す
- * (帯のときだけ。SidebarMenuButton のツールチップと同じ条件)。意匠は docs の 設計/画面の意匠/サイドバーとアイコン.md 4 節。
+ * (帯のときだけ。SidebarMenuButton のツールチップと同じ条件)。規則は docs の 設計/メニュー/表示.md 3.3.3。
  */
 export function SidebarAppHeading({ app }: { app: MenuGroupNode }) {
     const { state, isMobile } = useSidebar();

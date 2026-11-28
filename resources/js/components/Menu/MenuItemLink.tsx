@@ -15,7 +15,7 @@ type Props = Omit<InertiaLinkProps, 'href' | 'children'> & {
 /**
  * メニューのアイテムのリンク(docs の 設計/メニュー/表示.md 3.2 のリンク)。アイコン(先頭の SVG)と表示名(<span>。容器が
  * [&>span:last-child]:truncate で切り詰める)を描く。アプリの中のパスは Inertia の Link にサーバーが返す URL をそのまま渡し、
- * 現在地なら aria-current と data-current を付ける(docs の 設計/画面の意匠/サイドバーとアイコン.md 4 節)。外部サイトは通常の <a> で描き、
+ * 現在地なら aria-current と data-current を付ける(docs の 設計/メニュー/表示.md 3.3.2)。外部サイトは通常の <a> で描き、
  * 同じタブで開き、現在地の強調の対象にしない。
  */
 export function MenuItemLink({ item, ...props }: Props) {

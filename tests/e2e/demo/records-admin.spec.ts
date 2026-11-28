@@ -13,9 +13,9 @@ import {
     untitledSections,
 } from '../support/app-navigation';
 
-// 業務データの入れ物の管理の画面(docs の 設計/業務データの入れ物/画面/E2Eと目視.md 6 節の管理の分)。デモユーザー切替でシステム管理者になって
+// 業務データの入れ物の管理の画面(docs の 設計/業務データの入れ物/画面/管理の画面.md 3 節)。デモユーザー切替でシステム管理者になって
 // 確かめる(切替を使うので demo の持ち物 = docs の 設計/デモユーザー切替/デモの取り付け.md 6.1)。画面は PC の幅だけを前提にする。
-// 管理の画面は歯車から開き、業務のサイドバー(モジュール分類ごとの区画の見出しと見出しなしの区画)は業務のアプリの画面で引く(表示.md 3.3.7)。
+// 管理の画面は歯車から開き、業務のサイドバー(モジュール分類ごとの区画の見出しと見出しなしの区画)は業務のアプリの画面で引く(メニュー/表示.md 3.3.7)。
 // 筋は前の筋の業務モジュール「備品」を使うので、順に走らせる(業務モジュールは消せないので、E2E の DB は流すたびに作り直す = scripts/ci/front)。
 test.use({ viewport: { width: 1280, height: 720 } });
 test.describe.configure({ mode: 'serial' });
@@ -110,7 +110,7 @@ test('項目を足すと、配備なしで業務の一覧とフォームに出�
 }) => {
     await openAsAdministrator(page, '/records/admin/modules/equipment');
 
-    // 必須の入力の印(コード・名前・型)と、型の一覧の先頭の 2 つ(文字列の 1 行と複数行)= 画面/管理の画面.md 3.4・画面/README.md 5 節
+    // 必須の入力の印(コード・名前・型)と、型の一覧の先頭の 2 つ(文字列の 1 行と複数行)= 設計/業務データの入れ物/画面/管理の画面.md 3.4・画面/README.md 5 節
     await page.getByRole('link', { name: '項目を追加', exact: true }).click();
     const blank = page.getByRole('form', { name: '項目の入力' });
     for (const label of ['コード', '名前', '型']) {
@@ -388,7 +388,7 @@ test('項目のコードは、欄を離れると書式の誤りが出て、直�
     const code = form.getByRole('textbox', { name: 'コード', exact: true });
     await expect(codeBlock.getByText(message, { exact: true })).toBeVisible();
     await expect(code).toHaveAttribute('aria-invalid', 'true');
-    // 説明は誤りの文言と、欄の下の文字数(業務の画面.md 2.2)
+    // 説明は誤りの文言と、欄の下の文字数(画面/業務の画面.md 2.2)
     await expect(code).toHaveAccessibleDescription(`${message} 4 / 50`);
 
     // 一度出た後は打つたびに評価し直す

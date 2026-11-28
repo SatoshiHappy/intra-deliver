@@ -43,7 +43,7 @@ import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 /**
- * メニューのアイコンの許可表(アイコン名 → lucide-react の部品。docs の 設計/画面の意匠/サイドバーとアイコン.md 5.2)。
+ * メニューのアイコンの許可表(アイコン名 → lucide-react の部品。docs の 設計/画面の意匠/README.md の採った方針 5)。
  * 名前は menus.icon_32 の値(lucide の公式の名前)。正本は PHP の列挙 App\Enums\Menu\MenuIcon で、このキーの集合と列挙の全ケースは一致させる
  * (tests/Architecture/MenuIconTableTest が両方向で確かめる)。新しい名前は、初期データに入れるか業務モジュールの作成と編集の選択肢に足す変更と同じ変更で、列挙とここに足す。
  * Map は JavaScript の組み込みの Map とぶつかるので、別名 MapIcon で import する。
@@ -91,7 +91,7 @@ const ICONS: Record<string, LucideIcon> = {
 
 /**
  * メニュー(フォルダ・アイテム)のアイコン。名前が null・空文字・許可表に無いときは既定の Dot を描く(描画は落とさない)。
- * 大きさと色は自身の class(4 節の表の (a))で、容器の既定に勝つ。読み上げない(lucide-react の既定の aria-hidden)。
+ * 大きさと色は自身の class で、容器の既定に勝つ。読み上げない(lucide-react の既定の aria-hidden)。
  */
 export function MenuIcon({
     name,

@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 /**
- * メニューのアイコンの許可表の整合(docs の 設計/画面の意匠/サイドバーとアイコン.md 5.2、設計/業務データの入れ物/認可とメニュー/メニューと初期データ.md 5.1)。
+ * メニューのアイコンの許可表の整合(docs の 設計/画面の意匠/README.md の採った方針 5、設計/業務データの入れ物/認可とメニュー/メニューと初期データ.md 5.1)。
  * 正本は PHP の列挙 {@see MenuIcon}、画面の対応表は resources/js/components/MenuIcon.tsx の ICONS。2 つのキーの集合は両方向に一致する
  * (TSX だけにある名前も、列挙だけにある名前も失敗)。業務モジュールに選べる部分集合は、列挙の全ケースの部分集合。
  *

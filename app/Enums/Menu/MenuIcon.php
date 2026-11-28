@@ -3,7 +3,7 @@
 namespace App\Enums\Menu;
 
 /**
- * メニューのアイコンの許可表の正本(値は menus.icon_32 の値 = lucide の公式の名前。docs の 設計/画面の意匠/サイドバーとアイコン.md 5.2、
+ * メニューのアイコンの許可表の正本(値は menus.icon_32 の値 = lucide の公式の名前。docs の 設計/画面の意匠/README.md の採った方針 5、
  * 設計/業務データの入れ物/認可とメニュー/メニューと初期データ.md 5.1)。画面の対応表 resources/js/components/MenuIcon.tsx は同じ集合のキーを持つ
  * (整合は tests/Architecture/MenuIconTableTest が両方向で確かめる)。
  * メニューを足す業務処理 AddMenu は値を検査しない(本家のアイコン ID は自由)。業務モジュールを作る・変える業務処理だけが {@see self::recordModuleChoices()} で照合する。
