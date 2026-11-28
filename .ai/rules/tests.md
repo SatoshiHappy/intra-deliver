@@ -9,6 +9,7 @@ paths:
 
 ## テスト
 
+- 書く前に `testing-best-practices` の skill を読む。skill とこのファイル・Hard Rule が食い違うときは、こちらが先
 - テスト・検査の成否は終了コードで読み、出力の要約の文言で決めない(docs リポジトリの `設計/コード構成/検査/結果の記録.md` の 6.6「結果の記録」)
 - Feature のテストは `Tests\Support\TransactionalTestCase` を継承する(テスト DB `*_test` だけを初期化する保護がある)
 - 期待値を弱めて緑にしない。抑制・skip・対象の絞り込みを書かない(台帳⑧に無いものは `scripts/ci/verify` で落ちる。画面の単体テストで照合が見る形と見ない形 = docs リポジトリの `設計/コード構成/検査/README.md` 6.2 の vp test の行)

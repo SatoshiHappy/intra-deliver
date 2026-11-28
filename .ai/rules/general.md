@@ -25,6 +25,13 @@ paths:
 
 概念の名前は docs リポジトリの `設計/コード構成/用語集.md` の正の名前で書く。揺れた名前を直すのは、宣言と参照のすべてが今の変更で触るファイルの中にある名前だけ(クラス・公開の口・docs が名指す名前は、そのクラスの責務を変える変更のときに直し、名前だけを直す変更はしない。正本 = 8 節)。
 
+## テストとコマンド
+
+- 振る舞いを変えたら自動テストを足すか直し、影響するテストを走らせる(文言・見た目だけの変更には要らない。記録する実行と、記録しない実行(書いている途中のテストと、ビルド)= docs リポジトリの `設計/コード構成/検査/結果の記録.md` 6.6)
+- PHPUnit のテストを書いている途中は、変えた所に絞って走らせ、直すたびに走らせ直す(`php artisan test --compact <ファイル> --filter=<名前>`。記録しない実行なので、script を通さない)
+- 問いを出す Artisan のコマンド(`make:`・`migrate` など)は `--no-interaction` を付ける
+- 画面の変更が出ない・`Unable to locate file in Vite manifest` が出るときは `npm run build` を走らせ直す
+
 ## 作業木で走らせるとき
 
 - PHPUnit を使うコマンド(`vendor/bin/phpunit`・`php artisan test`)は、作業木の中から(サブシェルで `cd` して)走らせる。どちらも cwd の `vendor/` の PHPUnit を起こし、その autoload が cwd の側のクラスを読むので(`vendor/bin/phpunit` は設定も cwd の `phpunit.xml` を読む)、作業木を絶対パスで指しても、cwd が別の作業木なら、そちらの古いクラスで走る。`composer --working-dir=` と `npm --prefix` は cwd に依らない

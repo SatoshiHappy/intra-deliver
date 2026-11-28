@@ -6,7 +6,7 @@
 正本 = docs リポジトリの `設計/コード構成/README.md`(層・依存・副作用・置き場と、それを止める検査 = 同じ階層の `検査/README.md` の 6 節)。ここに書くのは、機械検査で止まる規則と検査の走らせ方だけ。
 設計の指針(機械で止められない判断の目安)= docs リポジトリの `設計/コード構成/否決案と指針.md` の 8 節。
 クラスの分け方・責務の置き方は規約に無い(書き手に任せる)。名前とコメントは機械で止めない規約(`.ai/rules/general.md`。コードレビューで見る)。パスごとの補足は `.ai/rules/index.md` から読む。
-検査は `composer ci:check`(= `scripts/ci/all`。区切りの既定)で走る。コミットの前に通す。D(依存の監査)は依存の入力が最後に成功してから変わっていない同日は飛ばす。全段は `composer ci:full`。区切りの途中の検査は composer・npm の script で走らせ(`composer types:check`・`lint:check`、`npm run check`・`types:check`・`deps:check`・`unused:check`)、バイナリを直接呼ばない(`scripts/ci/record` が結果を記録する。docs の `設計/コード構成/検査/結果の記録.md` 6.6「結果の記録」)。
+検査は `composer ci:check`(= `scripts/ci/all`。区切りの既定)で走る。コミットの前に通す。D(依存の監査)は依存の入力が最後に成功してから変わっていない同日は飛ばす。全段は `composer ci:full`。区切りの途中の検査は composer・npm の script で走らせ(`composer types:check`・`lint:check`、`npm run check`・`types:check`・`deps:check`・`unused:check`)、バイナリを直接呼ばない(`scripts/ci/record` が結果を記録する。記録しない実行(書いている途中のテストと、ビルド)の範囲も、docs の `設計/コード構成/検査/結果の記録.md` 6.6「結果の記録」が正本)。
 PHP のファイルを変えたら、終える前に `composer lint -- --dirty` で変えたファイルをフォーマットする(フォーマットのチェックは `composer lint:check`)。
 
 ## ① 層と置き場
@@ -56,36 +56,18 @@ PHP のファイルを変えたら、終える前に `composer lint -- --dirty` 
 
 # Laravel Boost Guidelines
 
-## Foundational Context
-
-This application is a Laravel application running on PHP 8.4. Always use the APIs that match the installed major version of each package — do not assume a version.
-
-Before relying on a package's API, confirm its installed version:
-- PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
-- JS packages: check `package.json` for the installed versions.
-
 ## Skills Activation
 
 This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain—don't wait until you're stuck.
 
 ## Conventions
 
-- You must follow all existing code conventions used in this application. When creating or editing a file, check sibling files for the correct structure, approach, and naming.
-- Use descriptive names for variables and methods. For example, `isRegisteredForDiscounts`, not `discount()`.
-- Check for existing components to reuse before writing a new one.
+- 兄弟ファイルの形(構造・名前・書き方)に合わせる。兄弟ファイルが規則(Hard Rule・`.ai/rules`・docs)と食い違うときは、多い側でも、そろっていても、規則の側に合わせる(移行中の一覧・ベースラインに載った違反を写さない)。
+- 画面と API の形は docs リポジトリの `設計/adr/` の ADR 0002・0003 に従う(状態行が挙げる置換・限定・拡張の ADR を先までたどって含む。含めてたどるのは状態が採用の ADR だけ。状態が提案・置換の ADR は含めず、その先もたどらない)。デモでは公開 API(`/api/v1`・OpenAPI)と MCP を作らず、API 用の Request・Resource も先回りで作らない(ADR 0003)。
 
-## Verification Scripts
+## Dependencies
 
-- Do not create verification scripts or tinker when tests cover that functionality and prove they work. Unit and feature tests are more important.
-
-## Application Structure & Architecture
-
-- Stick to existing directory structure; don't create new base folders without approval.
 - 依存を足す・変えるのに承認は要らない。足した依存は報告に書く。外部のサービスの採用と有料の依存は、先にユーザーに確かめる。
-
-## Frontend Bundling
-
-- If a frontend change doesn't show in the UI or you get a "Unable to locate file in Vite manifest" error, run `npm run build` or ask the user to run `npm run dev` or `composer run dev`.
 
 ## Documentation Files
 
@@ -133,27 +115,6 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Always use single quotes to prevent shell expansion: `php artisan tinker --execute 'Your::code();'`
   - Double quotes for PHP strings inside: `php artisan tinker --execute 'User::where("active", true)->count();'`
 
-=== php rules ===
-
-# PHP
-
-- Always use curly braces for control structures, even for single-line bodies.
-- Use PHP 8 constructor property promotion: `public function __construct(public GitHub $github) { }`. Do not leave empty zero-parameter `__construct()` methods unless the constructor is private.
-- Use explicit return type declarations and type hints for all method parameters: `function isAccessible(User $user, ?string $path = null): bool`
-- Use TitleCase for Enum keys: `FavoritePerson`, `BestLake`, `Monthly`.
-- Prefer PHPDoc blocks over inline comments. Only add inline comments for exceptionally complex logic.
-- Use array shape type definitions in PHPDoc blocks.
-
-=== tests rules ===
-
-# Test Enforcement
-
-- Add or update tests for behavior and logic changes when a test provides meaningful regression coverage.
-- Pure copy, styling, and layout-only changes do not require new or updated tests.
-- When test coverage applies, run the affected tests and ensure they pass.
-- Test the changed behavior and its important failure modes, but do not add tests beyond them.
-- Read the `testing-best-practices` skill before writing tests.
-
 === inertia-laravel/core rules ===
 
 # Inertia
@@ -177,56 +138,10 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - `router.cancel()` replaced by `router.cancelAll()`.
 - The `future` configuration namespace has been removed - all v2 future options are now always enabled.
 
-=== laravel/core rules ===
-
-# Do Things the Laravel Way
-
-- Use `php artisan make:` commands to create new files (i.e. migrations, controllers, models, etc.). You can list available Artisan commands using `php artisan list` and check their parameters with `php artisan [command] --help`.
-- If you're creating a generic PHP class, use `php artisan make:class`.
-- Pass `--no-interaction` to all Artisan commands to ensure they work without user input. You should also pass the correct `--options` to ensure correct behavior.
-
-### Model Creation
-
-- When creating new models, create useful factories and seeders for them too. Ask the user if they need any other things, using `php artisan make:model --help` to check the available options.
-
-## APIs & Eloquent Resources
-
-- 公開の API の形は docs の ADR 0002・0003 に従う(Eloquent API Resources と API のバージョンを既定にしない)。
-
-## URL Generation
-
-- When generating links to other pages, prefer named routes and the `route()` function.
-
-## Testing
-
-- When creating models for tests, use the factories for the models. Check if the factory has custom states that can be used before manually setting up the model.
-- Faker: Use methods such as `$this->faker->word()` or `fake()->randomDigit()`. Follow existing conventions whether to use `$this->faker` or `fake()`.
-- When creating tests, make use of `php artisan make:test [options] {name}` to create a feature test, and pass `--unit` to create a unit test. Most tests should be feature tests.
-
 === wayfinder/core rules ===
 
 # Laravel Wayfinder
 
 Use Wayfinder to generate TypeScript functions for Laravel routes. Import from `@/actions/` (controllers) or `@/routes/` (named routes).
-
-=== phpunit/core rules ===
-
-# PHPUnit
-
-- This project uses PHPUnit. Create tests with `php artisan make:test --phpunit {name}`.
-- Do not include the test suite directory in `{name}`. Use `SomeFeatureTest`, not `Feature/SomeFeatureTest`.
-- Read the `testing-best-practices` skill for guidance on coverage, naming, structure, dependency isolation, and review.
-
-## Running Tests
-
-- Run the narrowest set of tests that covers the change. Pass a file path or `--filter=testName` to `php artisan test --compact`.
-- Rerun a test after each change to it.
-- Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
-
-=== inertia-react/core rules ===
-
-# Inertia + React
-
-- IMPORTANT: Activate `inertia-react-development` when working with Inertia React client-side patterns.
 
 </laravel-boost-guidelines>
